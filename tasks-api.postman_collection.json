@@ -25,13 +25,36 @@
       "response": []
     },
     {
+      "name": "GET Task by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/tasks/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "tasks",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
       "name": "POST Create Task",
       "request": {
         "method": "POST",
-        "header": [],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"title\": \"Mi primera tarea desde Postman\",\r\n  \"description\": \"Creada en el módulo 9\"\r\n}",
+          "raw": "{\n  \"title\": \"Mi primera tarea desde Postman\",\n  \"description\": \"Creada en el módulo 9\"\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -39,12 +62,10 @@
           }
         },
         "url": {
-          "raw": "http://localhost:3000/tasks",
-          "protocol": "http",
+          "raw": "{{base_url}}/tasks",
           "host": [
-            "localhost"
+            "{{base_url}}"
           ],
-          "port": "3000",
           "path": [
             "tasks"
           ]
@@ -53,15 +74,60 @@
       "response": []
     },
     {
-      "name": "New Request",
+      "name": "PATCH Update Task",
       "request": {
-        "method": "GET",
-        "header": [],
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"done\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
         "url": {
-          "raw": ""
+          "raw": "{{base_url}}/tasks/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "tasks",
+            "1"
+          ]
         }
       },
       "response": []
+    },
+    {
+      "name": "DELETE Task",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/tasks/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "tasks",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000"
     }
   ]
 }
